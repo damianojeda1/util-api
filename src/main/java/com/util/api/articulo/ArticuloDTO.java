@@ -39,27 +39,38 @@ public class ArticuloDTO {
     public Boolean habilitado;
     public Integer estadoProveedor;
 
-
     public class CambiarProveedorRequest {
         public String codigoArticulo;
         public int proveedorActual;
         public int proveedorNuevo;
+
+        public CambiarProveedorRequest() {
+        }
     }
 
     public class EstablecerMargenRequest {
         public int codigoProveedor;
         public double margen;
+
+        public EstablecerMargenRequest() {
+        }
     }
 
     public class ActualizarCostosRequest {
         public List<ArticuloDTO> articulos;
         public double porcentaje;
+
+        public ActualizarCostosRequest() {
+        }
     }
 
     public static class CambiarCodigoRequest {
         public String codigoActual;
         public String codigoNuevo;
         public int proveedor;
+
+        public CambiarCodigoRequest() {
+        }
     }
 
     public static class ActualizarCostosProveedorRequest {

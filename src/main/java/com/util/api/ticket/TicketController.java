@@ -1,13 +1,7 @@
 package com.util.api.ticket;
 
 import jakarta.inject.Inject;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -172,6 +166,45 @@ public class TicketController {
 
             ex.printStackTrace();
             return Response.serverError().build();
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // ACTUALIZAR OBSERVACIÓN DEL TICKET
+    // -------------------------------------------------------------------------
+
+    @PUT
+    @Path("/{codigo}/observacion")
+    public Response actualizarObservacion(
+            @PathParam("codigo") int codigoTicket,
+            TicketDTO.ActualizarObservacionRequest request
+    ) {
+
+        if (codigoTicket <= 0
+                || request == null
+                || request.observacion == null) {
+
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(false)
+                    .build();
+        }
+
+        try {
+
+            boolean actualizado = service.actualizarObservacion(
+                    codigoTicket,
+                    request.observacion
+            );
+
+            return Response.ok(actualizado).build();
+
+        } catch (Exception ex) {
+
+            ex.printStackTrace();
+
+            return Response.serverError()
+                    .entity(false)
+                    .build();
         }
     }
 

@@ -59,6 +59,21 @@ public class TicketService {
         );
     }
 
+    public boolean actualizarObservacion(
+            int codigoTicket,
+            String observacion
+    ) throws SQLException {
+
+        if (codigoTicket <= 0 || observacion == null) {
+            return false;
+        }
+
+        return repository.actualizarObservacion(
+                codigoTicket,
+                observacion
+        );
+    }
+
     // -------------------------------------------------------------------------
     // FACTURACIÓN
     // -------------------------------------------------------------------------

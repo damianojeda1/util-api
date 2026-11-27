@@ -569,6 +569,10 @@ public final class TicketDTO {
     // VISOR
     // -------------------------------------------------------------------------
 
+    public static class ActualizarObservacionRequest {
+        public String observacion;
+    }
+
     public static class DetalleTicketDTO {
 
         public int codigo;

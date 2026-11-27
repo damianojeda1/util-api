@@ -649,6 +649,33 @@ public class TicketRepository {
         }
     }
 
+    public boolean actualizarObservacion(
+            int codigoTicket,
+            String observacion
+    ) throws SQLException {
+
+        if (codigoTicket <= 0 || observacion == null) {
+            return false;
+        }
+
+        String sql = """
+            UPDATE util.ticket
+            SET observacion = ?
+            WHERE codigo = ?
+            """;
+
+        try (
+                Connection cn = dataSource.getConnection();
+                PreparedStatement ps = cn.prepareStatement(sql)
+        ) {
+
+            ps.setString(1, observacion);
+            ps.setInt(2, codigoTicket);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
     private List<TicketDTO.DetalleItemDTO> obtenerItemsDetalle(
             Connection cn,
             int codigoTicket
